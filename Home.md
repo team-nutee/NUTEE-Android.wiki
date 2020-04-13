@@ -37,4 +37,7 @@
 
 ## 4.기본 설정
 
-
+1. **[Kotlin 코드 스타일](https://kotlinlang.org/docs/reference/coding-conventions.html#coding-conventions-for-libraries) 규정에 따라 tab 문자를 4개의 space문자로 설정한다.**
+   1. File-> Settings -> Code Style -> Kotlin
+2. **파일 인코딩은 UTF-8로 설정한다.**
+   1. File-> Settings -> Editor ->  File Encodings 
