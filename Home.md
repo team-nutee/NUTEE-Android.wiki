@@ -7,7 +7,7 @@
   - Mac OS X 10.8.5 이상, 최대 10.9(Mavericks)
   - Linux Ubuntu 14.04 이상
 - JDK
-  - 1. 8권장
+  - java 1.8권장
 - IDE
   - Android Studio 3.6.2 사용중
   - Android Studio 3.4 이상 사용
