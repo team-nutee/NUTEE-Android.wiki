@@ -15,7 +15,7 @@
   - Gradle
 - Android SDK
   - Android SDK Platform 10.0 (API 21 or Recently)
-    - Min SDK API Level 21
+    - Min SDK API Level 23
     - Target SDK API Level 29
   - http://developer.android.com/sdk/index.html
 - 버전관리
