@@ -1,4 +1,4 @@
-# NUTEE Android Coding-conventions
+# NUTEE Android Conventions
 
 ## 1.표준 개발 환경
 
@@ -9,8 +9,8 @@
 - JDK
   - java 1.8권장
 - IDE
-  - Android Studio 3.6.2 사용중
-  - Android Studio 3.4 이상 사용
+  - Android Studio 4.0 사용중
+  - Android Studio 3.6 이상 사용
 - 빌드
   - Gradle
 - Android SDK
@@ -20,15 +20,13 @@
   - http://developer.android.com/sdk/index.html
 - 버전관리
   - git
+------
+## 2. Git
+```
+asdf
+```
 
 ------
-
-## 2.Support Library
-
-
-
-------
-
 ## 3. Coding Style
 
 [안드로이드 코딩 스타일 가이드](https://github.com/team-nutee/NUTEE-Android/wiki/NUTEE-Android-Coding-Style)
