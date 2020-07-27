@@ -1,115 +1,160 @@
-# Demeter의 법칙
+## Android Coding Style
 
-> 본 내용은 이해를 위해 간단히 설명한 내용으로
+> 해당 코딩 스타일은 먼저 만들어진 프로젝트에서는 적용되어있지 않으며,
 >
-> 원래 내용과 틀린점이 존재할 수 있습니다.
->
-> 틀린점이 발견되면 최신 작성자에게 문의남겨주세요.
+> 추후 리펙토링을 통해 해당 스타일을 맞춰갈 생각입니다.
 
-## Demeter의 법칙?
+### 1. Kotlin Language Rules
 
-디미터 혹은 디메테르라 불리는 이 법칙이란.
+[Kotlin 코드 스타일](https://kotlinlang.org/docs/reference/coding-conventions.html#coding-conventions-for-libraries)의 규칙을 따른다.
 
-객체 지향 디자인 원칙중 하나로 "최소 지식 원칙"
-
-결합도가 낮은 설계를 위한 원칙이다.
+#### 	1.1 Import의 경우 전체를 다 표시할 것
 
 
 
-결합도가 높으면 하나를 수정하면 해당 사항과 관련된 모든곳에서 수정이 일어나야한다.
+### 2. Code/Comment Rule
 
-하지만 결합도가 낮으면 이를 방지할 수 있다.
+#### 2.1 기본 규칙
 
+package, import, class 또는 인터페이스 순으로 기술하고 각 블럭은 빈줄로 구분한다.
 
+페키지와 파일의 이름은 그 구분을 명확하게 할 수 있는 이름으로 전부 소문자로 작성한다.
 
-이를 방지하는 방법중 디미터의 법칙은 메소드 내의 다른 객체/API 등의 호출에 관련된 원칙을 말한다.
+띄어쓰기가 필요할경우 _를 사용한다.
 
-
-
-## 정의
-
-디미터 법칙은 "클래스 C의 메서드 f는 다음과 같은 객체의 메서드만 호출해야 한다"고 주장한다.
-
-- 클래스 C
-- f가 생성한 객체
-- f 인수로 넘어온 객체
-- C 인스턴스 변수에 저장된 객체
-
-> 쉽게 말해서 A가 B를 사용하고 B가 C를 사용할때 A가 C를 알필요가 없다.
-
----
-
-간단하게 표현하자면 아래와 같다.
-
-한 모듈이 내부 구현을 알아야하는 다른 모듈들을 최대한 적게 유지한다.
-
-1. 클래스 자기 자신의 메소드 또는 인스턴스 변수의 메소드 만 실행 가능하다.
-2. 메소드의 파라미터로 보내진 객체의 메소드만 실행 가능하다.
-3. 메소드 또는 인스턴스 변수가 직접 초기화한 객체일때 실행 가능하다.
-4. 호출을 위해서 메소드 또는 속성으로 같은 클래스 안에서 선언된 객체만 실행 가능하다.
-5. 싱글턴 같은 전역 객체일때만 실행 가능하다.
-
-
-
-**디미터 법칙을 못 지킨 형태**❌
+해당 class/interface 위에는 다음과 같은 내용을 기술한다.
 
 ```kotlin
-human.Stomach.IsEmpty()
-```
-
-**디미터 법칙을 잘 지킨 형태**✅
-
-```kotlin
-human.IsHungry()
-```
-
-> 위 human.Stomach.IsEmpty() 경우
->
-> human객체 안에 Stomach객체를 받아서  IsEmpty()를 호출하고 판별하여 반환하는 IsHungry()로 써야 추후 Stomach의 IsEmpty()를 수정하더라도 human까지 수정할 필요가 없어진다.
-
-
-
-객체의 내부 구조를 숨기기 위해 사용하는 경우가 아닌경우는 해당 원칙을 따를 필요가 없다고한다. 자료 구조에서는 내부 구조를 노출하기 때문이다.
-
-```kotlin
-val myFile:File = mfile.getFile()
-val myFilePaht:String = mfile.getFile().getFileAbsolutePath()
-```
-
-> 디미터 법칙은 경우에 따라서 판별해야한다. 또한 그 판별이 상황마다 다를 수 있으므로 이분법 적으로 생각하지 않아야한다.
-
-
-
-**기차 충돌 피하기(디미터 법칙 위반)**
-
-```kotlin
-object.getChild().getContent().getItem().getTitle()
-```
-
-프로그램 순회 경로가 길수록 불안정하기 때문에 위의 방식은 피하도록 한다.
-
-
-
-### ❗주의
-
-#### 디미터 법칙은 하나의 .을 써야하는 규칙이 아님을 생각해야한다.
-
-```kotlin
-//myService는 인터페이스이고 싱글턴으로 instance를 호출하여 인스턴스로 생성된다.
-myService.getInstance()
-	.requestToMyAPI(...)
 /*
-위의 경우는 myService는 인터페이스 이고 .getInstance로 인스턴스가 되어 myService가 다른 myService로 변환되고. 이를 둘러싼 캡슐은 유지된다.
-그리고 해당 인스턴스의 메소드가 requestToMyAPI()이다.
-*/
+ * Created by <github id>
+ * DESC: <설명>
+ */
 
-//또다른 자바8의 IntStream 예제
-IntStream.of(1,20,3,40)
-	.filter(x -> x>10)
-	.distinct()
-	.count()
+ex)
 /*
-위의 경우도 of,filter,distinct 메소드가 모두 IntStream이라는 클래스의 인스턴스를 반환하여 감싼 캡슐이 유지 된다.
-*/
+ * Created by jinsu4755
+ * DESC: 회원가입 Activity의 이메일 인증 Fragment
+ */
 ```
 
+클래스와 함수명은 반드시 그 의도를 명확하게 구분할 수 있는 이름으로 만든다.
+
+함수 사용시 그 의도가 명확하지 않은경우 간단하게 주석으로 의도를 기술한다.
+
+혹은 함수 내부에서 명확하지 않은 부분은 주석으로 명확한 의도를 기술한다.
+
+```kotlin
+/* 이름으로 의도파악이 가능한 함수
+ * 사용자의 게시물이 없음을 보이게 설정하는 함수
+ */
+
+private fun setVisibleInEmptyUserPostView(){
+    cl_empty_user_post.visibility = View.VISIBLE
+}
+
+
+
+/* 함수 내부 의도파악이 안되는 경우*/
+override fun onActivityResult(
+    requestCode: Int,
+    resultCode: Int, 
+    data: Intent?
+) {
+	super.onActivityResult(requestCode, resultCode, data)
+    
+    //이미지를 선택하고 결과가 들어온경우 
+	if (requestCode == REQUEST_CODE_PICK_IMAGE &&
+        resultCode == Activity.RESULT_OK && 
+        data != null
+    ){
+        //...
+    }
+```
+
+
+
+Static 처리가 필요한 변수/함수는 반드시 companion object에 선언한다.
+
+```kotlin
+companion object{
+    private const val SPLASH_DELAY:Long = 1000 // 1 seconds
+}
+```
+
+
+
+#### 	2.2 특별한 경우가 아닌이상 각 함수는 40줄 이상 작성하지 않는다.
+
+함수가 40줄이 넘지 않도록 작성하며, 40줄을 넘긴경우 설계가 잘못된 것일 수 있음을 검토.
+
+
+
+#### 	2.3 Define Fields in Standard Place
+
+Fields 선언은 표준위치를 지킨다.
+
+
+
+#### 	2.4 TODO, FIXME 주석문 이용
+
+단기 처방 및 완벽하지 않은 해결책일 경우 해당 주석문을 사용하자.
+
+
+
+#### 2.5 메소드 인자수 제한
+
+메소드 인자수는 최대 3개로 제한한다.
+
+그럼에도 반드시 3개 초과 전달시 `data class` 를 이용한다.
+
+> 3개도 줄일 수 있다면 줄이도록 노력한다.
+
+
+#### 2.6 한줄에는 하나의 . 만 허용
+[디미터의 법칙](https://github.com/team-nutee/NUTEE-Android/wiki/The-Law-of-Demeter(Don't-Talk-to-Strangers))을 지키기.
+
+한줄에는 하나의 .만을 사용할 것.
+
+### 희망 사항([객체지향 생활 체조 규칙](https://github.com/team-nutee/NUTEE-Android/wiki/%EA%B0%9D%EC%B2%B4%EC%A7%80%ED%96%A5-%EC%83%9D%ED%99%9C-%EC%B2%B4%EC%A1%B0-%EA%B7%9C%EC%B9%99) 지키기)
+
+
+
+#### 
+
+### 3.로깅(Log)
+
+로깅은 성능에 영항을 준다. 로깅하기 전에 먼저, 로그 레벨 이해 필수.
+
+- **ERROR:** 항상 기록되는 레벨, 치명적 상황을 기록할때 사용하며 항상 기록되므로 조심스럽게 사용한다. 
+- **WORNING**:  항상 기록되는 레벨, 심각한 상황을 기록, 사용자가 인식할 수 있는 오류 결과가 나타나고, 사용하던 데이터가 날아가고, 새로운 버전의 앱을 다운 받기 전에는 복구가 안될 경우 사용
+- **INFORMATIVE**: 항상 기록되는 레벨, 오류는 아니지만 모두가 알아야하는 대단한 경우 기록한다.
+- **DEBUG**: 디버그 모드에서만 기록되는 레벨, 디버깅 과정에서 관련 추가 정보를 기록할때 사용, 반드시 if문 안에 구현한다.혹시나, 다른 대안으로 리펙토링을 통해 logging 기능을 밖으로 빼는 방법을 생각해보기도 하는데 (re-factoring out), 이는 좋은 생각이 아니다. 왜냐하면, String 파라미터가 전달되면서 불필요한 String 생성이 발생하기 때문임.
+- **VERBOSE**: 뭐든 로깅해도 되는 레벨 이지만, 디버깅 레벨 처럼 반드시 if구문내에 구현해야 함. 아니면 배포전에 아예 없애버리던가. 주로, 로깅보다는 그냥 필요 정보를 로깅할때 사용한다.
+
+
+
+#### 사용
+
+- (VERBOSE level 이 아닐경우) 하나의 모듈 내에 있는 하나의 function chain 내에서 오류는 가능한 한번만 보고 되어야 한다.
+   method overloading 방식으로 methodA(param1) 가 methodA(param1, param2)를 호출하면 error는 methodA(param1, param2) 에서만 기록하자. 
+- **반복되거나 동일한 작업이 예상되는 것은 일정한 조건을 걸어서 로깅**해라. 이를 테면, onTouchEvent 내에 로깅할때
+- 네트웍 단절 상태등은 충분히 예상되는 내용이다. debug verbose 이상의 로깅을 하지 말것.
+- 다른 앱에서 접근가능한 파일시스템 용량 초과 같은 이슈는 INFORMATIVE 이하 레벨로 검증 되지 않은 소스로부터 들어오는 잘못된 데이터 입력등의 이슈는 DEBUG 이하로 작성할 것.
+- Log.v() 는 배포버전에서도 컴파일 된다. 레벨에 따라 로깅이 안될 뿐이지. 따라서 반드시 if 구문안에서 String을 처리해야함.
+- 모든 로깅은 간결하고 누구나 쉽게 이해할 수 있어야 한다. 작성자만 알아볼 수 있게 하지 말 것. (DEBUG level 이상의 로깅의 경우)
+- 가능한 한줄로 표현되게끔 해주세요. 너무 길지도 않게.
+- 작업 성공 여부 같은 것은 VERBOSE 외에선 사용하지 말 것.
+- 검사나 분석을 위한 임시 로깅은 반드시 DEBUG or VERBOSE level 에서만 작성할 것.
+- 로깅으로 개인정보 등 보안 정보가 유출되지 않도록 각별히 신경 쓸것.
+- println()등은 사용하지 말것. 가능하면 Log를 사용할 것.
+- 로그가 로그를 만들게 하지 말자.
+
+
+
+
+
+
+
+
+
+​		
