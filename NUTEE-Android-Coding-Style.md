@@ -1,5 +1,9 @@
 ## Android Coding Style
 
+> 해당 코딩 스타일은 먼저 만들어진 프로젝트에서는 적용되어있지 않으며,
+>
+> 추후 리펙토링을 통해 해당 스타일을 맞춰갈 생각입니다.
+
 ### 1. Kotlin Language Rules
 
 [Kotlin 코드 스타일](https://kotlinlang.org/docs/reference/coding-conventions.html#coding-conventions-for-libraries)의 규칙을 따른다.
@@ -10,89 +14,90 @@
 
 ### 2. Code/Comment Rule
 
+#### 2.1 기본 규칙
+
 package, import, class 또는 인터페이스 순으로 기술하고 각 블럭은 빈줄로 구분한다.
 
-해당 class/interface 위에는 해당 클래스가 어떠한 기능을 하는지 간단 기술한다.
+페키지와 파일의 이름은 그 구분을 명확하게 할 수 있는 이름으로 전부 소문자로 작성한다.
 
-생명주기가 아닌 함수나 새로 구현한 함수 혹은 코드에 기능을 간단 기술한다.
+띄어쓰기가 필요할경우 _를 사용한다.
 
-단, 아주 단순하고 명시적인 부분은 기술하지 않는다.
-
-위 모든 조건은 제3 작업자를 위해서 기술한다.
-
-ex)
+해당 class/interface 위에는 다음과 같은 내용을 기술한다.
 
 ```kotlin
-package kr.nutee.nutee_android
-
-import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
-import android.os.Bundle
-import android.os.Handler
-import kr.nutee.nutee_android.main.MainActivity
-
 /*
-* Splash 화면 Activity
-*/
-class SplashActivity : AppCompatActivity() {
+ * Created by <github id>
+ * DESC: <설명>
+ */
 
-    private var mDelayHandler: Handler? = null
-    private val SPLASH_DELAY: Long = 1000 //1 seconds
-
-    private val mRunnable: Runnable = Runnable {
-        // 아직 스레드가 끝나지 않은 경우
-        if (!isFinishing) {
-            val intent = Intent(applicationContext, MainActivity::class.java)
-            startActivity(intent)
-            finish() //종료
-        }
-    }
-
-    //해당 Activity 생명주기 생성
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_splash)
-
-        //핸들러 사용
-        mDelayHandler = Handler()
-
-        //딜레이 시간 후 실행되는 
-        mDelayHandler!!.postDelayed(mRunnable, SPLASH_DELAY)
-
-    }
-
-    //생명주기가 끝났을 경우
-    public override fun onDestroy() {
-        //my DelayHandler is not null
-        if (mDelayHandler != null) {
-            //스레드 실행을 취소한다.
-            mDelayHandler!!.removeCallbacks(mRunnable)
-        }
-        super.onDestroy()
-    }
-}
-
+ex)
+/*
+ * Created by jinsu4755
+ * DESC: 회원가입 Activity의 이메일 인증 Fragment
+ */
 ```
 
-주석에 틀린 내용이나 잘못된 내용은 수정할 수 있다.
+클래스와 함수명은 반드시 그 의도를 명확하게 구분할 수 있는 이름으로 만든다.
+
+함수 사용시 그 의도가 명확하지 않은경우 간단하게 주석으로 의도를 기술한다.
+
+혹은 함수 내부에서 명확하지 않은 부분은 주석으로 명확한 의도를 기술한다.
+
+```kotlin
+/* 이름으로 의도파악이 가능한 함수
+ * 사용자의 게시물이 없음을 보이게 설정하는 함수
+ */
+
+private fun setVisibleInEmptyUserPostView(){
+    cl_empty_user_post.visibility = View.VISIBLE
+}
 
 
 
-#### 	2.1 특별한 경우가 아닌이상 각 함수는 40줄 이상 작성하지 않는다.
+/* 함수 내부 의도파악이 안되는 경우*/
+override fun onActivityResult(
+    requestCode: Int,
+    resultCode: Int, 
+    data: Intent?
+) {
+	super.onActivityResult(requestCode, resultCode, data)
+    
+    //이미지를 선택하고 결과가 들어온경우 
+	if (requestCode == REQUEST_CODE_PICK_IMAGE &&
+        resultCode == Activity.RESULT_OK && 
+        data != null
+    ){
+        //...
+    }
+```
 
-​		함수가 40줄이 넘지 않도록 작성하며, 40줄을 넘긴경우 설계가 잘못된 것일 수 있음을 검토.
+
+
+Static 처리가 필요한 변수/함수는 반드시 companion object에 선언한다.
+
+```kotlin
+companion object{
+    private const val SPLASH_DELAY:Long = 1000 // 1 seconds
+}
+```
+
+
+
+#### 	2.2 특별한 경우가 아닌이상 각 함수는 40줄 이상 작성하지 않는다.
+
+함수가 40줄이 넘지 않도록 작성하며, 40줄을 넘긴경우 설계가 잘못된 것일 수 있음을 검토.
 
 
 
 #### 	2.3 Define Fields in Standard Place
 
-​		Fields 선언은 표준위치를 지킨다.
+Fields 선언은 표준위치를 지킨다.
 
 
 
 #### 	2.4 TODO, FIXME 주석문 이용
 
-​		단기 처방 및 완벽하지 않은 해결책일 경우 해당 주석문을 사용하자.
+단기 처방 및 완벽하지 않은 해결책일 경우 해당 주석문을 사용하자.
 
 
 
@@ -126,10 +131,6 @@ class SplashActivity : AppCompatActivity() {
 
 
 
-### 4.Activity 개발시
-
-context를 별도 맴버로 선언하고 관리하지 않는다.
-
 
 
 
@@ -137,4 +138,3 @@ context를 별도 맴버로 선언하고 관리하지 않는다.
 
 
 ​		
-
