@@ -110,6 +110,10 @@ Fields 선언은 표준위치를 지킨다.
 > 3개도 줄일 수 있다면 줄이도록 노력한다.
 
 
+#### 2.6 한줄에는 하나의 . 만 허용
+[디미터의 법칙](https://github.com/team-nutee/NUTEE-Android/wiki/The-Law-of-Demeter(Don't-Talk-to-Strangers))을 지키기.
+
+한줄에는 하나의 .만을 사용할 것.
 
 ### 희망 사항([객체지향 생활 체조 규칙](https://github.com/team-nutee/NUTEE-Android/wiki/%EA%B0%9D%EC%B2%B4%EC%A7%80%ED%96%A5-%EC%83%9D%ED%99%9C-%EC%B2%B4%EC%A1%B0-%EA%B7%9C%EC%B9%99) 지키기)
 
